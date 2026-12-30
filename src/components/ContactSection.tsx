@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
         {/* System Footer Line */}
         <div className="pt-16 mt-16 border-t border-[#8C6D4F]/15 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
           <span className="text-[10px] font-mono tracking-widest text-[#8C6D4F] uppercase">
-            PORTFOLIO // EDITION 2026
+            PORTFOLIO // AHMAD RAZA QADRI
           </span>
           <span className="text-[10px] font-mono text-[#8C6D4F]">
             © {new Date().getFullYear()} • ENGINEERED WITH PRECISION

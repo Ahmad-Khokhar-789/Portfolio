@@ -4,35 +4,35 @@ import type { Variants } from 'framer-motion';
 
 const bentoCategories = [
   {
-    title: 'FRONTEND ARCHITECTURE',
+    title: 'FRONTEND DEVELOPMENT',
     badge: 'CORE PILLAR',
-    items: ['React.js', 'React Native', 'Tailwind CSS', 'Electron.js'],
-    description: 'Specialized in building high-performance client applications, custom component libraries, and immersive desktop/mobile interfaces.',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    description: 'Building cross-browser compatible, user-friendly web interfaces with modern design principles and pixel-perfect execution.',
     stat: '100% RESPONSIVE',
     colSpan: 'lg:col-span-7',
   },
   {
-    title: 'DISTRIBUTED BACKEND',
-    badge: 'HIGH CONCURRENCY',
-    items: ['Node.js', 'Express.js', 'Spring Boot', 'Docker', 'Redis'],
-    description: 'Engineered RESTful APIs, JWT role-based access control, caching layers, and multi-tenant SaaS backend isolation.',
-    stat: '< 40ms LATENCY',
+    title: 'BACKEND & AUTOMATION',
+    badge: 'PYTHON POWER',
+    items: ['Python', 'Data Processing', 'Workflow Optimization', 'AI Automation'],
+    description: 'Developing backend scripts, automation tools, and AI solutions to streamline business processes and boost operational efficiency.',
+    stat: 'AI-DRIVEN',
     colSpan: 'lg:col-span-5',
   },
   {
-    title: 'DATA PLATFORMS',
-    badge: 'PERSISTENCE',
-    items: ['MongoDB Atlas', 'PostgreSQL', 'MySQL'],
-    description: 'Designing resilient relational and document schemas with optimized indexing and transaction isolation.',
-    stat: 'ACID & NOSQL',
-    colSpan: 'lg:col-span-5',
-  },
-  {
-    title: 'ALGORITHMS & MACHINE LEARNING',
+    title: 'DATA SCIENCE & ML',
     badge: 'INTELLIGENCE',
-    items: ['C++', 'Python', 'Java', 'scikit-learn', 'OpenAI API'],
-    description: '1200+ algorithm problems solved. Applied Random Forest classifiers for real-time risk heatmaps and NLP policy analyzers.',
-    stat: '1200+ SOLVED',
+    items: ['Machine Learning', 'Data Structures', 'Predictive Models', 'Data Analysis'],
+    description: 'Applying data science techniques to analyze datasets, generate actionable insights, and build intelligent predictive models.',
+    stat: 'ML POWERED',
+    colSpan: 'lg:col-span-5',
+  },
+  {
+    title: 'DEVOPS & BUSINESS DEV',
+    badge: 'DEPLOYMENT & GROWTH',
+    items: ['Docker', 'Upwork', 'Lead Generation', 'Client Acquisition'],
+    description: 'Containerizing applications for consistent deployments while driving business growth through strategic client acquisition and multi-platform outreach.',
+    stat: 'SCALABLE',
     colSpan: 'lg:col-span-7',
   },
 ];
@@ -105,10 +105,10 @@ export const SkillsSection: React.FC = () => {
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              ARCHITECTURAL MASTERY.
+              TECHNICAL EXPERTISE.
             </span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-              PRECISION APPLIED.
+              PROVEN RESULTS.
             </span>
           </h2>
         </motion.div>
