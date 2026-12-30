@@ -55,63 +55,84 @@ export const HeroSection: React.FC = () => {
     // Detect device
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     const isAndroid = /Android/.test(navigator.userAgent);
-    const isMobile = isIOS || isAndroid;
     
-    // Critical iOS settings
+    // Set all iOS attributes
     video.setAttribute('playsinline', '');
     video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('x5-playsinline', '');
     video.setAttribute('x-webkit-airplay', 'allow');
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    (video as any).webkitPlaysInline = true;
     
-    // Lower playback rate on mobile for smoother performance
-    if (isMobile) {
-      video.playbackRate = 0.85;
+    // Slower playback on mobile
+    if (isIOS || isAndroid) {
+      video.playbackRate = 0.75; // Even slower for better performance
     }
     
-    const startPlayback = async () => {
+    let playAttempts = 0;
+    const maxAttempts = 5;
+    
+    const tryPlay = async () => {
+      if (playAttempts >= maxAttempts) {
+        console.log('Max play attempts reached');
+        return;
+      }
+      
+      playAttempts++;
+      
       try {
+        // iOS: Must load first
         video.load();
-        await new Promise(resolve => setTimeout(resolve, 200));
-        const playPromise = video.play();
+        await new Promise(resolve => setTimeout(resolve, 300));
         
-        if (playPromise !== undefined) {
-          await playPromise;
-          console.log('Video started successfully');
+        const promise = video.play();
+        if (promise !== undefined) {
+          await promise;
+          console.log(`Video playing (attempt ${playAttempts})`);
         }
       } catch (err) {
-        console.warn('Autoplay failed, waiting for interaction:', err);
+        console.log(`Play attempt ${playAttempts} failed:`, err);
         
-        // iOS often needs user interaction
-        const playOnInteraction = async () => {
-          try {
-            await video.play();
-            console.log('Video started after interaction');
-            document.removeEventListener('touchstart', playOnInteraction);
-            document.removeEventListener('click', playOnInteraction);
-          } catch (e) {
-            console.error('Play failed:', e);
-          }
-        };
-        
-        document.addEventListener('touchstart', playOnInteraction, { once: true });
-        document.addEventListener('click', playOnInteraction, { once: true });
+        if (playAttempts < maxAttempts) {
+          setTimeout(tryPlay, 500);
+        } else {
+          // Last resort: wait for ANY user interaction
+          const playOnAnyTouch = async (e: Event) => {
+            e.preventDefault();
+            try {
+              await video.play();
+              console.log('Video started after user interaction');
+              document.removeEventListener('touchstart', playOnAnyTouch, true);
+              document.removeEventListener('touchend', playOnAnyTouch, true);
+              document.removeEventListener('click', playOnAnyTouch, true);
+            } catch (e2) {
+              console.error('Final play failed:', e2);
+            }
+          };
+          
+          document.addEventListener('touchstart', playOnAnyTouch, { capture: true, once: true });
+          document.addEventListener('touchend', playOnAnyTouch, { capture: true, once: true });
+          document.addEventListener('click', playOnAnyTouch, { capture: true, once: true });
+        }
       }
     };
 
-    // Start playback with delays
+    // Start attempts immediately and with delays
     if (video.readyState >= 3) {
-      startPlayback();
+      tryPlay();
     } else {
-      video.addEventListener('canplay', startPlayback, { once: true });
+      video.addEventListener('canplay', tryPlay, { once: true });
     }
     
-    setTimeout(startPlayback, 300);
-    setTimeout(startPlayback, 800);
+    setTimeout(tryPlay, 100);
+    setTimeout(tryPlay, 500);
+    setTimeout(tryPlay, 1000);
     
     return () => {
       video.pause();
+      video.currentTime = 0;
     };
   }, []);
 
@@ -132,8 +153,11 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* ================= 2. VIDEO BACKGROUND - iOS & Android Compatible ================= */}
+      {/* ================= 2. VIDEO BACKGROUND - Completely Optimized ================= */}
       <div className="absolute inset-0 z-0 bg-black">
+        {/* Show image on iOS as fallback if video fails */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800 md:hidden" />
+        
         <video
           ref={videoRef}
           muted
@@ -141,21 +165,23 @@ export const HeroSection: React.FC = () => {
           loop
           playsInline
           webkit-playsinline=""
+          x5-playsinline=""
           x-webkit-airplay="allow"
           preload="auto"
-          className="absolute top-0 left-0 w-full h-full object-cover opacity-85 md:opacity-95"
+          poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          className="absolute top-0 left-0 w-full h-full object-cover opacity-80 md:opacity-95"
           style={{
-            WebkitTransform: 'translate3d(0,0,0)',
-            transform: 'translate3d(0,0,0)',
+            WebkitTransform: 'translateZ(0)',
+            transform: 'translateZ(0)',
           }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
 
-        {/* Lighter gradients for visibility */}
-        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-black/50 via-black/20 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+        {/* Very light gradients */}
+        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-black/40 via-black/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
         <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">
