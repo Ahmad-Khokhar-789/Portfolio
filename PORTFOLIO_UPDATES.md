@@ -83,6 +83,58 @@ Updated timeline with your actual work history:
 - **GitHub**: https://github.com/Ahmad-Khokhar-789
 - **LinkedIn**: www.linkedin.com/in/ahmad-raza123
 
+## Featured Projects (Updated)
+
+### 1. RAG-Based AI Chatbot
+- **Category**: AI / Conversational Platform
+- **Technologies**: TypeScript, RAG Architecture, NLP, AI/ML, Conversational AI
+- **Description**: Intelligent AI chatbot built with Retrieval-Augmented Generation (RAG) architecture for context-aware conversations with real-time responses
+- **GitHub**: https://github.com/Ahmad-Khokhar-789/AI_Chatbot
+- **Key Features**:
+  - RAG (Retrieval-Augmented Generation) architecture
+  - Context-aware AI conversations
+  - Type-safe TypeScript development
+  - Advanced NLP capabilities
+
+### 2. Law Firm Case Management System
+- **Category**: Legal-Tech / Full-Stack Platform
+- **Technologies**: TypeScript, JavaScript, HTML/CSS, Shell, Dockerfile
+- **Description**: Modern full-stack web application for comprehensive law firm operations management
+- **Status**: 🔒 **Private Repository - Currently in Active Development**
+- **Key Features**:
+  - Case tracking and management
+  - Invoice management with automated reminders
+  - Secure document handling
+  - Full-stack TypeScript implementation
+- **Note**: This project is currently being worked on and uses private repository access
+
+### 3. Blood Group Detector (ML Model)
+- **Category**: Machine Learning / Biometric AI
+- **Technologies**: Python, Machine Learning, Biometric Analysis, Pattern Recognition, GUI
+- **Description**: Innovative ML model that detects blood groups through fingerprint analysis
+- **GitHub**: https://github.com/Ahmad-Khokhar-789/Blood_Group_Detector_By_Fingerprint_ML_Model
+- **Key Features**:
+  - ML classification model
+  - Fingerprint biometric input
+  - Real-time blood group detection
+  - User-friendly GUI interface
+  - Advanced pattern recognition
+
+### 4. AI Resume Analyzer
+- **Category**: AI / Recruitment Automation
+- **Technologies**: React, FastAPI, Python, OpenAI GPT-4o, PostgreSQL, Docker, TailwindCSS, JWT
+- **Description**: Intelligent resume analysis system powered by OpenAI GPT-4o for efficient candidate ranking and evaluation
+- **GitHub**: https://github.com/Ahmad-Khokhar-789/Resume-Analyser
+- **Key Features**:
+  - Multi-resume upload support (PDF/DOCX)
+  - AI-powered GPT-4o analysis
+  - Automatic candidate ranking and scoring
+  - User authentication & authorization
+  - Admin dashboard for user management
+  - Docker Compose deployment
+  - PostgreSQL database with SQLAlchemy ORM
+  - Interactive API documentation (Swagger UI / ReDoc)
+
 ## Key Skills Highlighted
 - Languages: Python, JavaScript, HTML, CSS
 - Frontend: HTML5, CSS3, JavaScript, responsive design
@@ -91,26 +143,54 @@ Updated timeline with your actual work history:
 - Business Dev: Upwork, lead generation, client acquisition
 - Tools: VS Code, Cursor, Jira, Odoo, Kiro, Google Meet
 
-## Projects Section
-As requested, the Projects Section (`src/components/ProjectsSection.tsx`) was **NOT MODIFIED**. You mentioned you will update this section later.
+## Projects Section - Now Complete! ✅
+Updated with your 4 featured projects from GitHub:
+1. **RAG-Based AI Chatbot** - TypeScript RAG architecture
+2. **Law Firm Case Management** - Private/In Development (🔒 Working on it button)
+3. **Blood Group Detector ML Model** - Python biometric AI
+4. **AI Resume Analyzer** - OpenAI GPT-4o powered recruitment tool
+
+**Special Implementation**: 
+- Project #2 (Law Firm) has a disabled button showing "WORKING ON IT 🔒" instead of GitHub link
+- All other projects link to their respective GitHub repositories
+- Each project card features relevant tech stack, metrics, and detailed descriptions
+
+## Next Steps
+1. Replace placeholder images:
+   - `/src/assets/about.png` - Add your professional photo
+   - `/src/assets/watermark.png` - Add your personal logo/watermark
+
+2. Add your resume PDF to `/public/resume.pdf` for the download button
+
+3. Consider adding project screenshots/images for visual appeal
+
+4. Update contact form to connect with your actual email service
 
 ## Build Status
 ✅ **Build Successful** - All changes compiled without errors
 - Build tool: Vite
 - Output: `dist/` folder ready for deployment
-- Build time: ~600ms
+- Build time: ~500ms
+- All TypeScript types verified
+- No compilation errors
 
-## Next Steps
-1. Update the Projects Section with your actual projects:
-   - OroTracker.com (Technical SEO & QA with Cypress)
-   - AI Automation for Business Development
-   - Customer Service work in Healthcare & Life Insurance
+## Technical Implementation Notes
 
-2. Replace placeholder images:
-   - `/src/assets/about.png` - Add your professional photo
-   - `/src/assets/watermark.png` - Add your personal logo/watermark
+### Projects Section Features:
+- **ScrollStack Animation**: Smooth card stacking effect on scroll
+- **Dynamic Button States**: 
+  - Regular projects show "VIEW ON GITHUB ↗"
+  - Private/WIP projects show "WORKING ON IT 🔒" with disabled state
+- **Responsive Layout**: 12-column grid system adapting to all screen sizes
+- **Hover Effects**: Border color transitions, text color changes, and smooth animations
+- **Cinematic Design**: Gold accent colors (#D4AF37), dark backgrounds, ambient glows
 
-3. Add your resume PDF to `/public/resume.pdf` for the download button
+### Code Quality:
+- TypeScript strict mode enabled
+- Proper interface definitions for type safety
+- Framer Motion animations for smooth transitions
+- Tailwind CSS for consistent styling
+- Component-based architecture for maintainability
 
 ## Commands
 - **Development**: `npm run dev`

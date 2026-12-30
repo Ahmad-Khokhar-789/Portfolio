@@ -15,97 +15,90 @@ interface Project {
 const projects: Project[] = [
   {
     number: '01',
-    title: 'PolicyGuard AI',
-    category: 'AI / LEGAL-TECH PLATFORM',
+    title: 'RAG-Based AI Chatbot',
+    category: 'AI / CONVERSATIONAL PLATFORM',
     description:
-      'AI-powered platform engineered for automated privacy policy analysis and legal contract auditing across web, desktop, and mobile. Implements NLP extraction, real-time risk alert detection, and generative risk score intelligence.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
+      'Intelligent AI chatbot built with Retrieval-Augmented Generation (RAG) architecture for context-aware conversations. Leverages TypeScript for type-safe development and advanced NLP capabilities for accurate, real-time responses.',
+    githubUrl: 'https://github.com/Ahmad-Khokhar-789/AI_Chatbot',
     tech: [
-      'React.js',
-      'React Native',
-      'Electron.js',
-      'Node.js',
-      'Express.js',
-      'MongoDB Atlas',
-      'OpenAI API',
-      'Prompt Eng',
+      'TypeScript',
+      'RAG Architecture',
       'NLP',
-      'Docker',
-      'JWT',
+      'AI/ML',
+      'Conversational AI',
+      'Real-time Processing',
     ],
     metrics: [
-      { label: 'PLATFORMS', value: 'Web, Mobile, Desktop' },
-      { label: 'ENGINE', value: 'OpenAI NLP / GPT' },
-      { label: 'PIPELINE', value: 'Automated Scoring' },
+      { label: 'ARCHITECTURE', value: 'RAG (Retrieval-Augmented)' },
+      { label: 'FRAMEWORK', value: 'TypeScript' },
+      { label: 'CAPABILITY', value: 'Context-Aware AI' },
     ],
   },
   {
     number: '02',
-    title: 'Software Release Risk Heatmap',
-    category: 'MACHINE LEARNING / DEV PLATFORM',
+    title: 'Law Firm Case Management System',
+    category: 'LEGAL-TECH / FULL-STACK PLATFORM',
     description:
-      'Full-stack predictive release management platform utilizing Machine Learning. Implements a trained Random Forest classifier to categorize release stability from Low to Critical risk, rendered over a live interactive team heatmap.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
+      'Modern full-stack web application for comprehensive law firm operations management. Features case tracking, invoice management with reminders, and secure document handling. Built with TypeScript, JavaScript, HTML/CSS, and Shell scripting. Currently in active development with private repository access.',
+    githubUrl: '#',
     tech: [
-      'React.js',
       'TypeScript',
-      'Python',
-      'FastAPI',
-      'scikit-learn',
-      'PostgreSQL',
-      'Tailwind CSS',
-      'REST APIs',
-      'JWT',
+      'JavaScript',
+      'HTML/CSS',
+      'Shell',
+      'Dockerfile',
+      'Case Management',
+      'Invoice System',
+      'Document Security',
     ],
     metrics: [
-      { label: 'MODEL', value: 'Random Forest' },
-      { label: 'ACCURACY', value: 'High Precision' },
-      { label: 'DASHBOARD', value: 'Live Risk Heatmap' },
+      { label: 'STATUS', value: 'Working on it (Private)' },
+      { label: 'STACK', value: 'Full-Stack TypeScript' },
+      { label: 'FEATURES', value: 'Case & Invoice Mgmt' },
     ],
   },
   {
     number: '03',
-    title: 'Multi-Tenant SaaS Platform',
-    category: 'CLOUD / DISTRIBUTED SYSTEM',
+    title: 'Blood Group Detector (ML Model)',
+    category: 'MACHINE LEARNING / BIOMETRIC AI',
     description:
-      'Enterprise-grade multi-tenant platform built for unified management of teams, projects, and execution lifecycles. Architected with strict tenant data isolation, granular Role-Based Access Control (RBAC), and containerized deployments.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
+      'Innovative machine learning model that detects blood groups through fingerprint analysis. Built with Python, implementing advanced ML algorithms for biometric pattern recognition. Features a GUI interface for easy interaction and real-time predictions.',
+    githubUrl: 'https://github.com/Ahmad-Khokhar-789/Blood_Group_Detector_By_Fingerprint_ML_Model',
     tech: [
-      'Node.js',
-      'Express.js',
-      'PostgreSQL',
-      'React',
-      'Docker',
-      'JWT',
-      'RBAC',
-      'REST APIs',
+      'Python',
+      'Machine Learning',
+      'Biometric Analysis',
+      'Pattern Recognition',
+      'GUI Development',
+      'Data Processing',
     ],
     metrics: [
-      { label: 'ARCHITECTURE', value: 'Multi-Tenant' },
-      { label: 'SECURITY', value: 'RBAC Isolation' },
-      { label: 'CONTAINERS', value: 'Docker Compose' },
+      { label: 'MODEL TYPE', value: 'ML Classification' },
+      { label: 'INPUT', value: 'Fingerprint Biometrics' },
+      { label: 'OUTPUT', value: 'Blood Group Detection' },
     ],
   },
   {
     number: '04',
-    title: 'Payment Gateway with Hosted Checkout',
-    category: 'FINTECH / PAYMENT SYSTEMS',
+    title: 'AI Resume Analyzer',
+    category: 'AI / RECRUITMENT AUTOMATION',
     description:
-      'End-to-end hosted payment gateway infrastructure supporting seamless merchant order generation, multi-currency processing, and secure consumer checkout via UPI and Cards with webhook transaction verification.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
+      'Intelligent resume analysis system powered by OpenAI GPT-4o that ranks and evaluates candidates efficiently. Features multi-resume upload (PDF/DOCX), automatic ranking, job-requirement scoring, user authentication, admin dashboard, and Docker deployment support. Full-stack solution with FastAPI backend and React frontend.',
+    githubUrl: 'https://github.com/Ahmad-Khokhar-789/Resume-Analyser',
     tech: [
-      'Node.js',
-      'Spring Boot',
-      'PostgreSQL',
       'React',
+      'FastAPI',
+      'Python',
+      'OpenAI GPT-4o',
+      'PostgreSQL',
       'Docker',
-      'REST APIs',
-      'UPI / Card Integrations',
+      'TailwindCSS',
+      'JWT Auth',
     ],
     metrics: [
-      { label: 'PROTOCOLS', value: 'UPI & Cards' },
-      { label: 'BACKEND', value: 'Spring Boot + Node' },
-      { label: 'DATABASE', value: 'ACID PostgreSQL' },
+      { label: 'AI ENGINE', value: 'OpenAI GPT-4o' },
+      { label: 'DEPLOYMENT', value: 'Docker Compose' },
+      { label: 'ANALYSIS', value: 'Automated Ranking' },
     ],
   },
 ];
@@ -268,11 +261,16 @@ export const ProjectsSection: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                      className={`inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] ${project.githubUrl === '#' ? 'cursor-not-allowed opacity-60' : ''}`}
                       style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      onClick={(e) => {
+                        if (project.githubUrl === '#') {
+                          e.preventDefault();
+                        }
+                      }}
                     >
-                      <span>VIEW ON GITHUB</span>
-                      <span className="text-xs">↗</span>
+                      <span>{project.githubUrl === '#' ? 'WORKING ON IT' : 'VIEW ON GITHUB'}</span>
+                      <span className="text-xs">{project.githubUrl === '#' ? '🔒' : '↗'}</span>
                     </a>
                   </div>
 
