@@ -52,34 +52,46 @@ export const HeroSection: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Set playback rate for smoother performance
-    video.playbackRate = 1.0;
+    // Mobile-specific video settings
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
-    // Reduce quality on mobile for better performance
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+    // Set video attributes for mobile compatibility
+    video.setAttribute('playsinline', 'true');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.muted = true;
     
-    if (isMobile) {
-      video.style.filter = 'blur(0.5px)'; // Slight blur masks lower quality on mobile
-    }
-
-    // Ensure video plays automatically
-    const playVideo = () => {
-      if (video.readyState >= 2) {
-        video.play().catch((error) => {
-          console.log('Autoplay prevented:', error);
-        });
+    // Force play on mobile
+    const forcePlay = async () => {
+      try {
+        // On mobile, we need to call load() first
+        if (isMobile) {
+          video.load();
+        }
+        
+        // Wait a bit then play
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        if (video.paused) {
+          await video.play();
+          console.log('Video playing successfully');
+        }
+      } catch (error) {
+        console.error('Video play error:', error);
+        // Try again after user interaction
+        document.addEventListener('touchstart', async () => {
+          try {
+            await video.play();
+          } catch (e) {
+            console.error('Retry failed:', e);
+          }
+        }, { once: true });
       }
     };
 
-    // Try to play when video is ready
-    if (video.readyState >= 2) {
-      playVideo();
-    } else {
-      video.addEventListener('loadeddata', playVideo, { once: true });
-    }
-
-    // Also try after a short delay
-    setTimeout(playVideo, 300);
+    // Try multiple times to ensure playback
+    forcePlay();
+    setTimeout(forcePlay, 500);
+    setTimeout(forcePlay, 1000);
     
     return () => {
       video.pause();
@@ -113,21 +125,23 @@ export const HeroSection: React.FC = () => {
           webkit-playsinline="true"
           autoPlay
           preload="metadata"
-          className="h-screen w-screen object-cover md:w-auto md:h-screen md:object-contain md:origin-right md:scale-95 lg:scale-[0.98] opacity-90 md:opacity-100 will-change-transform"
+          className="min-h-screen min-w-full object-cover opacity-90 md:opacity-100"
           style={{
             transform: 'translateZ(0)',
             backfaceVisibility: 'hidden',
             perspective: '1000px',
+            WebkitTransform: 'translateZ(0)',
+            WebkitBackfaceVisibility: 'hidden',
           }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
 
         {/* Minimal gradient - only on left side for text readability */}
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/60 via-black/30 to-transparent md:from-black/80 md:via-black/40 md:to-transparent pointer-events-none" />
-        {/* Subtle top/bottom fade */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/40 via-black/20 to-transparent md:from-black/60 md:via-black/30 md:to-transparent pointer-events-none" />
+        {/* Subtle top/bottom fade - lighter on mobile */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/20 to-transparent md:from-black/40 md:to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent md:from-black/40 md:to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
         <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">

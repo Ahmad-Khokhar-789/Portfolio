@@ -160,19 +160,19 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* React Bits Stacking Deck - Optimized for Mobile */}
+        {/* Projects Stacking - Mobile Optimized */}
 <ScrollStack
-  itemDistance={15}
-  itemScale={0.04}
-  itemStackDistance={24}
-  stackPosition="20%"
-  scaleEndPosition="8%"
-  baseScale={0.90}
+  itemDistance={40}
+  itemScale={0.02}
+  itemStackDistance={35}
+  stackPosition="25%"
+  scaleEndPosition="10%"
+  baseScale={0.92}
   useWindowScroll={true}
 >
           {projects.map((project) => (
             <ScrollStackItem key={project.title}>
-              <div className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
+              <div className="relative w-full min-h-[500px] md:min-h-[400px] rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-6 sm:p-8 md:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
                 
                 {/* Top Gold Border Light Flare */}
                 <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent" />

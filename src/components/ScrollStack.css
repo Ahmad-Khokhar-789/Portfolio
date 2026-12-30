@@ -7,40 +7,36 @@
 .scroll-stack-inner {
   position: relative;
   width: 100%;
-  padding-top: 4vh;
-  padding-bottom: 50vh; /* creates the runway so all cards stack and lock at the top */
+  padding-top: 10vh;
+  padding-bottom: 60vh;
 }
 
 .scroll-stack-card {
   position: relative;
   width: 100%;
+  min-height: 400px;
   box-sizing: border-box;
   transform-origin: top center;
   will-change: transform;
   backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  /* Force GPU acceleration */
-  -webkit-perspective: 1000;
-  perspective: 1000;
   -webkit-backface-visibility: hidden;
-  /* Smooth rendering */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /* Optimize for mobile */
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  /* Force GPU acceleration */
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
 }
 
 /* Mobile optimizations */
 @media (max-width: 768px) {
-  .scroll-stack-card {
-    will-change: transform;
+  .scroll-stack-inner {
+    padding-top: 5vh;
+    padding-bottom: 50vh;
   }
   
-  .scroll-stack-inner {
-    padding-bottom: 40vh;
+  .scroll-stack-card {
+    min-height: 500px;
+    margin-bottom: 30px !important;
   }
 }
 

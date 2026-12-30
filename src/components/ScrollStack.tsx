@@ -223,12 +223,35 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     // Check if mobile device
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
     
+    // On mobile, skip Lenis entirely and use native scroll
+    if (isMobile) {
+      // Use native scroll events instead
+      const handleNativeScroll = () => {
+        needsUpdateRef.current = true;
+      };
+      
+      window.addEventListener('scroll', handleNativeScroll, { passive: true });
+      
+      // Start the update loop
+      rafRef.current = requestAnimationFrame(tick);
+      
+      // Return cleanup function
+      return {
+        destroy: () => {
+          window.removeEventListener('scroll', handleNativeScroll);
+        },
+        on: () => {},
+        raf: () => {},
+      };
+    }
+    
+    // Desktop: use Lenis
     const lenis = new Lenis({
-      duration: isMobile ? 0.8 : 1.2, // Faster on mobile
+      duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !isMobile, // Disable smooth scroll on mobile for better performance
-      wheelMultiplier: isMobile ? 1.5 : 1,
-      touchMultiplier: isMobile ? 1.5 : 2,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
       infinite: false,
     });
 
