@@ -38,6 +38,7 @@ const navItems = [
 export const HeroSection: React.FC = () => {
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
+  const [showTapHint, setShowTapHint] = useState(false);
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -52,11 +53,10 @@ export const HeroSection: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Detect device
+    // Detect iOS specifically
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isAndroid = /Android/.test(navigator.userAgent);
     
-    // Set all iOS attributes
+    // Set ALL possible iOS attributes
     video.setAttribute('playsinline', '');
     video.setAttribute('webkit-playsinline', '');
     video.setAttribute('x5-playsinline', '');
@@ -64,84 +64,101 @@ export const HeroSection: React.FC = () => {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    video.autoplay = false; // iOS doesn't like autoplay
     (video as any).webkitPlaysInline = true;
     
-    // Slower playback on mobile
-    if (isIOS || isAndroid) {
-      video.playbackRate = 0.75; // Even slower for better performance
+    // iOS specific: slower playback
+    if (isIOS) {
+      video.playbackRate = 0.7;
     }
     
-    let playAttempts = 0;
-    const maxAttempts = 5;
-    
-    const tryPlay = async () => {
-      if (playAttempts >= maxAttempts) {
-        console.log('Max play attempts reached');
-        return;
-      }
-      
-      playAttempts++;
-      
+    // iOS Safari has strict autoplay rules
+    const startVideo = async () => {
       try {
-        // iOS: Must load first
+        // Load the video first
         video.load();
-        await new Promise(resolve => setTimeout(resolve, 300));
         
-        const promise = video.play();
-        if (promise !== undefined) {
-          await promise;
-          console.log(`Video playing (attempt ${playAttempts})`);
-        }
-      } catch (err) {
-        console.log(`Play attempt ${playAttempts} failed:`, err);
+        // Wait for it to be ready
+        await new Promise((resolve) => {
+          if (video.readyState >= 3) {
+            resolve(true);
+          } else {
+            video.addEventListener('canplaythrough', () => resolve(true), { once: true });
+          }
+        });
         
-        if (playAttempts < maxAttempts) {
-          setTimeout(tryPlay, 500);
-        } else {
-          // Last resort: wait for ANY user interaction
-          const playOnAnyTouch = async (e: Event) => {
-            e.preventDefault();
-            try {
-              await video.play();
-              console.log('Video started after user interaction');
-              document.removeEventListener('touchstart', playOnAnyTouch, true);
-              document.removeEventListener('touchend', playOnAnyTouch, true);
-              document.removeEventListener('click', playOnAnyTouch, true);
-            } catch (e2) {
-              console.error('Final play failed:', e2);
-            }
-          };
-          
-          document.addEventListener('touchstart', playOnAnyTouch, { capture: true, once: true });
-          document.addEventListener('touchend', playOnAnyTouch, { capture: true, once: true });
-          document.addEventListener('click', playOnAnyTouch, { capture: true, once: true });
+        // Now try to play
+        await video.play();
+        console.log('✅ Video playing on iOS');
+        setShowTapHint(false); // Hide hint if video plays
+      } catch (error) {
+        console.log('❌ Autoplay blocked, showing tap hint');
+        
+        // Show tap hint on iOS
+        if (isIOS) {
+          setShowTapHint(true);
         }
+        
+        // iOS blocks autoplay - need user interaction
+        const startOnTouch = async () => {
+          try {
+            video.load();
+            await video.play();
+            console.log('✅ Video started after touch');
+            setShowTapHint(false); // Hide hint after video starts
+          } catch (e) {
+            console.error('Play failed:', e);
+          }
+        };
+        
+        // Listen for ANY interaction
+        const events = ['touchstart', 'touchend', 'click', 'scroll'];
+        events.forEach(eventName => {
+          document.addEventListener(eventName, startOnTouch, { once: true, passive: true });
+        });
       }
     };
 
-    // Start attempts immediately and with delays
-    if (video.readyState >= 3) {
-      tryPlay();
-    } else {
-      video.addEventListener('canplay', tryPlay, { once: true });
-    }
+    // Try to start immediately
+    startVideo();
     
-    setTimeout(tryPlay, 100);
-    setTimeout(tryPlay, 500);
-    setTimeout(tryPlay, 1000);
+    // Also try after delays
+    setTimeout(startVideo, 500);
+    setTimeout(startVideo, 1500);
     
     return () => {
-      video.pause();
-      video.currentTime = 0;
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
     };
   }, []);
 
   return (
     <section className="relative w-screen h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
+      
+      {/* iOS Tap Hint - Only shows if video doesn't autoplay */}
+      {showTapHint && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm pointer-events-none"
+        >
+          <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="bg-[#D4AF37]/90 text-black px-8 py-4 rounded-full text-sm font-medium tracking-wider"
+            style={{ fontFamily: "'Montserrat', sans-serif" }}
+          >
+            TAP ANYWHERE TO START VIDEO
+          </motion.div>
+        </motion.div>
+      )}
+      
       {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
       {cursorPos.x >= 0 && (
         <motion.div
-          className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-[#D4AF37]/40 flex items-center justify-center backdrop-blur-[1px]"
+          className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-[#D4AF37]/40 flex items-center justify-center backdrop-blur-[1px] hidden md:block"
           animate={{
             x: cursorPos.x - (isHovered ? 24 : 5),
             y: cursorPos.y - (isHovered ? 24 : 5),
@@ -153,11 +170,8 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* ================= 2. VIDEO BACKGROUND - Completely Optimized ================= */}
+      {/* ================= 2. VIDEO BACKGROUND - iOS Optimized ================= */}
       <div className="absolute inset-0 z-0 bg-black">
-        {/* Show image on iOS as fallback if video fails */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800 md:hidden" />
-        
         <video
           ref={videoRef}
           muted
@@ -168,20 +182,20 @@ export const HeroSection: React.FC = () => {
           x5-playsinline=""
           x-webkit-airplay="allow"
           preload="auto"
-          poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
-          className="absolute top-0 left-0 w-full h-full object-cover opacity-80 md:opacity-95"
+          className="absolute top-0 left-0 w-full h-full object-cover opacity-90"
           style={{
             WebkitTransform: 'translateZ(0)',
             transform: 'translateZ(0)',
           }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
         </video>
 
-        {/* Very light gradients */}
-        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-black/40 via-black/15 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
+        {/* Very light gradients - don't hide video */}
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/35 via-black/10 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
         <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">
