@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import Lenis from 'lenis';
 import './ScrollStack.css';
 
@@ -52,34 +52,46 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const initialTopsRef = useRef<number[]>([]);
   const lastTransformsRef = useRef(new Map());
   const isUpdatingRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+  const needsUpdateRef = useRef(false);
 
-  const calculateProgress = useCallback((scrollTop: number, start: number, end: number) => {
-    if (scrollTop < start) return 0;
-    if (scrollTop > end) return 1;
-    return (scrollTop - start) / (end - start);
-  }, []);
+  // Memoize these helper functions - they don't need to be recreated
+  const calculateProgress = useMemo(
+    () => (scrollTop: number, start: number, end: number) => {
+      if (scrollTop < start) return 0;
+      if (scrollTop > end) return 1;
+      return (scrollTop - start) / (end - start);
+    },
+    []
+  );
 
-  const parsePercentage = useCallback((value: string | number, containerHeight: number) => {
-    if (typeof value === 'string' && value.includes('%')) {
-      return (parseFloat(value) / 100) * containerHeight;
-    }
-    return typeof value === 'number' ? value : parseFloat(value);
-  }, []);
+  const parsePercentage = useMemo(
+    () => (value: string | number, containerHeight: number) => {
+      if (typeof value === 'string' && value.includes('%')) {
+        return (parseFloat(value) / 100) * containerHeight;
+      }
+      return typeof value === 'number' ? value : parseFloat(value);
+    },
+    []
+  );
 
-  const getScrollData = useCallback(() => {
-    if (useWindowScroll) {
-      return {
-        scrollTop: window.scrollY,
-        containerHeight: window.innerHeight,
-      };
-    } else {
-      const scroller = scrollerRef.current;
-      return {
-        scrollTop: scroller ? scroller.scrollTop : 0,
-        containerHeight: scroller ? scroller.clientHeight : 0,
-      };
-    }
-  }, [useWindowScroll]);
+  const getScrollData = useMemo(
+    () => () => {
+      if (useWindowScroll) {
+        return {
+          scrollTop: window.scrollY,
+          containerHeight: window.innerHeight,
+        };
+      } else {
+        const scroller = scrollerRef.current;
+        return {
+          scrollTop: scroller ? scroller.scrollTop : 0,
+          containerHeight: scroller ? scroller.clientHeight : 0,
+        };
+      }
+    },
+    [useWindowScroll]
+  );
 
   const updateCardTransforms = useCallback(() => {
     if (!cardsRef.current.length || isUpdatingRef.current) return;
@@ -140,7 +152,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
       const newTransform = {
         translateY: Math.round(translateY * 100) / 100,
-        scale: Math.round(scale * 1000) / 1000,
+        scale: Math.round(scale * 10000) / 10000,
         rotation: Math.round(rotation * 100) / 100,
         blur: Math.round(blur * 100) / 100,
       };
@@ -148,17 +160,20 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const lastTransform = lastTransformsRef.current.get(i);
       const hasChanged =
         !lastTransform ||
-        Math.abs(lastTransform.translateY - newTransform.translateY) > 0.1 ||
-        Math.abs(lastTransform.scale - newTransform.scale) > 0.001 ||
-        Math.abs(lastTransform.rotation - newTransform.rotation) > 0.1 ||
-        Math.abs(lastTransform.blur - newTransform.blur) > 0.1;
+        Math.abs(lastTransform.translateY - newTransform.translateY) > 0.05 ||
+        Math.abs(lastTransform.scale - newTransform.scale) > 0.0001 ||
+        Math.abs(lastTransform.rotation - newTransform.rotation) > 0.05 ||
+        Math.abs(lastTransform.blur - newTransform.blur) > 0.05;
 
       if (hasChanged) {
         const transform = `translate3d(0, ${newTransform.translateY}px, 0) scale(${newTransform.scale}) rotate(${newTransform.rotation}deg)`;
         const filter = newTransform.blur > 0 ? `blur(${newTransform.blur}px)` : '';
 
-        card.style.transform = transform;
-        card.style.filter = filter;
+        // Use requestAnimationFrame for smoother updates
+        requestAnimationFrame(() => {
+          card.style.transform = transform;
+          card.style.filter = filter;
+        });
 
         lastTransformsRef.current.set(i, newTransform);
       }
@@ -190,8 +205,18 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     getScrollData,
   ]);
 
+  // Throttle the scroll handler to run only on animation frames
   const handleScroll = useCallback(() => {
-    updateCardTransforms();
+    needsUpdateRef.current = true;
+  }, []);
+
+  // Actual update loop that runs on RAF
+  const tick = useCallback(() => {
+    if (needsUpdateRef.current) {
+      updateCardTransforms();
+      needsUpdateRef.current = false;
+    }
+    rafRef.current = requestAnimationFrame(tick);
   }, [updateCardTransforms]);
 
   const setupLenis = useCallback(() => {
@@ -213,13 +238,19 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     animationFrameRef.current = requestAnimationFrame(raf);
 
     lenisRef.current = lenis;
+    
+    // Start the update loop
+    rafRef.current = requestAnimationFrame(tick);
+    
     return lenis;
-  }, [handleScroll]);
+  }, [handleScroll, tick]);
 
   useLayoutEffect(() => {
     const cards = Array.from(
       document.querySelectorAll('.scroll-stack-card')
     ) as HTMLElement[];
+
+    if (!cards.length) return;
 
     cardsRef.current = cards;
 
@@ -241,36 +272,30 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       card.style.perspective = '1000px';
     });
 
-    setupLenis();
+    const lenis = setupLenis();
+    
+    // Initial update
     updateCardTransforms();
 
     return () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
-      if (lenisRef.current) {
-        lenisRef.current.destroy();
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
+      if (lenis) {
+        lenis.destroy();
       }
       stackCompletedRef.current = false;
       cardsRef.current = [];
       initialTopsRef.current = [];
       lastTransformsRef.current.clear();
       isUpdatingRef.current = false;
+      needsUpdateRef.current = false;
     };
-  }, [
-    itemDistance,
-    itemScale,
-    itemStackDistance,
-    stackPosition,
-    scaleEndPosition,
-    baseScale,
-    rotationAmount,
-    blurAmount,
-    useWindowScroll,
-    onStackComplete,
-    setupLenis,
-    updateCardTransforms,
-  ]);
+    // Only reinitialize when children change or key props change
+  }, [itemDistance, setupLenis, updateCardTransforms]);
 
   return (
     <div className={`scroll-stack-scroller ${className}`.trim()} ref={scrollerRef}>

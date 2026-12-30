@@ -21,6 +21,15 @@
   transform-style: preserve-3d;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+  /* Force GPU acceleration */
+  -webkit-perspective: 1000;
+  perspective: 1000;
+  -webkit-backface-visibility: hidden;
+  /* Smooth rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent subpixel issues */
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .scroll-stack-end {
