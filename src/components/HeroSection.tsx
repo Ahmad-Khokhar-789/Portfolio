@@ -52,46 +52,63 @@ export const HeroSection: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Mobile-specific video settings
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    // Detect device
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isAndroid = /Android/.test(navigator.userAgent);
+    const isMobile = isIOS || isAndroid;
     
-    // Set video attributes for mobile compatibility
-    video.setAttribute('playsinline', 'true');
-    video.setAttribute('webkit-playsinline', 'true');
+    // Critical iOS settings
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('x-webkit-airplay', 'allow');
     video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     
-    // Force play on mobile
-    const forcePlay = async () => {
+    // Lower playback rate on mobile for smoother performance
+    if (isMobile) {
+      video.playbackRate = 0.85;
+    }
+    
+    const startPlayback = async () => {
       try {
-        // On mobile, we need to call load() first
-        if (isMobile) {
-          video.load();
-        }
+        video.load();
+        await new Promise(resolve => setTimeout(resolve, 200));
+        const playPromise = video.play();
         
-        // Wait a bit then play
-        await new Promise(resolve => setTimeout(resolve, 100));
-        
-        if (video.paused) {
-          await video.play();
-          console.log('Video playing successfully');
+        if (playPromise !== undefined) {
+          await playPromise;
+          console.log('Video started successfully');
         }
-      } catch (error) {
-        console.error('Video play error:', error);
-        // Try again after user interaction
-        document.addEventListener('touchstart', async () => {
+      } catch (err) {
+        console.warn('Autoplay failed, waiting for interaction:', err);
+        
+        // iOS often needs user interaction
+        const playOnInteraction = async () => {
           try {
             await video.play();
+            console.log('Video started after interaction');
+            document.removeEventListener('touchstart', playOnInteraction);
+            document.removeEventListener('click', playOnInteraction);
           } catch (e) {
-            console.error('Retry failed:', e);
+            console.error('Play failed:', e);
           }
-        }, { once: true });
+        };
+        
+        document.addEventListener('touchstart', playOnInteraction, { once: true });
+        document.addEventListener('click', playOnInteraction, { once: true });
       }
     };
 
-    // Try multiple times to ensure playback
-    forcePlay();
-    setTimeout(forcePlay, 500);
-    setTimeout(forcePlay, 1000);
+    // Start playback with delays
+    if (video.readyState >= 3) {
+      startPlayback();
+    } else {
+      video.addEventListener('canplay', startPlayback, { once: true });
+    }
+    
+    setTimeout(startPlayback, 300);
+    setTimeout(startPlayback, 800);
     
     return () => {
       video.pause();
@@ -115,33 +132,30 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* ================= 2. SCROLL-CONTROLLED VIDEO LAYER ================= */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black flex items-center justify-center">
+      {/* ================= 2. VIDEO BACKGROUND - iOS & Android Compatible ================= */}
+      <div className="absolute inset-0 z-0 bg-black">
         <video
           ref={videoRef}
           muted
+          defaultMuted
           loop
           playsInline
-          webkit-playsinline="true"
-          autoPlay
-          preload="metadata"
-          className="min-h-screen min-w-full object-cover opacity-90 md:opacity-100"
+          webkit-playsinline=""
+          x-webkit-airplay="allow"
+          preload="auto"
+          className="absolute top-0 left-0 w-full h-full object-cover opacity-85 md:opacity-95"
           style={{
-            transform: 'translateZ(0)',
-            backfaceVisibility: 'hidden',
-            perspective: '1000px',
-            WebkitTransform: 'translateZ(0)',
-            WebkitBackfaceVisibility: 'hidden',
+            WebkitTransform: 'translate3d(0,0,0)',
+            transform: 'translate3d(0,0,0)',
           }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
 
-        {/* Minimal gradient - only on left side for text readability */}
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/40 via-black/20 to-transparent md:from-black/60 md:via-black/30 md:to-transparent pointer-events-none" />
-        {/* Subtle top/bottom fade - lighter on mobile */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/20 to-transparent md:from-black/40 md:to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent md:from-black/40 md:to-transparent pointer-events-none" />
+        {/* Lighter gradients for visibility */}
+        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-black/50 via-black/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
         <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">

@@ -7,36 +7,45 @@
 .scroll-stack-inner {
   position: relative;
   width: 100%;
-  padding-top: 10vh;
-  padding-bottom: 60vh;
+  padding-top: 2rem;
+  padding-bottom: 100vh;
 }
 
 .scroll-stack-card {
   position: relative;
   width: 100%;
-  min-height: 400px;
   box-sizing: border-box;
   transform-origin: top center;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
-  /* Force GPU acceleration */
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
 }
 
-/* Mobile optimizations */
-@media (max-width: 768px) {
+/* Mobile - simple and stable */
+@media (max-width: 767px) {
   .scroll-stack-inner {
-    padding-top: 5vh;
-    padding-bottom: 50vh;
+    padding-bottom: 80vh;
   }
   
   .scroll-stack-card {
-    min-height: 500px;
-    margin-bottom: 30px !important;
+    min-height: 550px !important;
+    margin-bottom: 50px !important;
+  }
+  
+  /* Force visible on mobile - no fancy transforms */
+  .scroll-stack-card:nth-child(1) { z-index: 10; }
+  .scroll-stack-card:nth-child(2) { z-index: 9; }
+  .scroll-stack-card:nth-child(3) { z-index: 8; }
+  .scroll-stack-card:nth-child(4) { z-index: 7; }
+}
+
+/* Desktop - keep animations */
+@media (min-width: 768px) {
+  .scroll-stack-card {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
   }
 }
 
