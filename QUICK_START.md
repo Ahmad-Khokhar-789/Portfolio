@@ -50,10 +50,11 @@ Replace: `/src/assets/watermark.png`
 - Transparent background (PNG)
 - Recommended size: 128x128px or 256x256px
 
-### 3. Your Resume PDF
-Add: `/public/resume.pdf`
-- Current PDF version of your resume
-- This enables the "DOWNLOAD RESUME" button in Hero section
+### 3. Your Resume PDF ✅ DONE!
+Location: `/public/resume.pdf`
+- ✅ Your resume has been added (121KB)
+- ✅ Download button is fully functional
+- ✅ Downloads as "Ahmad_Raza_Qadri_Resume.pdf"
 
 ---
 

@@ -235,8 +235,7 @@ export const HeroSection: React.FC = () => {
               {/* Download Resume Button */}
               <motion.a
                 href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Ahmad_Raza_Qadri_Resume.pdf"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 whileHover={{ scale: 1.02 }}
