@@ -225,7 +225,9 @@ export const HeroSection: React.FC = () => {
                 className="text-[9px] sm:text-[10px] md:text-xs font-normal tracking-[0.2em] sm:tracking-[0.28em] uppercase text-[#C4B29E] break-words"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                FULL STACK DEVELOPER <span className="text-[#8C6D4F] mx-1">•</span> BUSINESS DEVELOPMENT <span className="text-[#8C6D4F] mx-1">•</span> DATA SCIENCE & AI
+                FULL STACK DEVELOPER <span className="text-[#8C6D4F] mx-1">•</span> BUSINESS DEVELOPMENT
+                <br />
+                <span className="text-[#8C6D4F] mx-1">•</span> DATA SCIENCE & AI
               </p>
             </motion.div>
 
