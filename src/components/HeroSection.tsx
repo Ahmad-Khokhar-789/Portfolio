@@ -53,84 +53,56 @@ export const HeroSection: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Detect iOS specifically
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    
-    // Set ALL possible iOS attributes
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.setAttribute('x5-playsinline', '');
-    video.setAttribute('x-webkit-airplay', 'allow');
+    // Force all attributes
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.autoplay = false; // iOS doesn't like autoplay
-    (video as any).webkitPlaysInline = true;
+    video.autoplay = true;
+    video.loop = true;
     
-    // iOS specific: slower playback
-    if (isIOS) {
-      video.playbackRate = 0.7;
-    }
+    // Set attributes
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('autoplay', '');
     
-    // iOS Safari has strict autoplay rules
-    const startVideo = async () => {
-      try {
-        // Load the video first
-        video.load();
-        
-        // Wait for it to be ready
-        await new Promise((resolve) => {
-          if (video.readyState >= 3) {
-            resolve(true);
-          } else {
-            video.addEventListener('canplaythrough', () => resolve(true), { once: true });
-          }
-        });
-        
-        // Now try to play
-        await video.play();
-        console.log('✅ Video playing on iOS');
-        setShowTapHint(false); // Hide hint if video plays
-      } catch (error) {
-        console.log('❌ Autoplay blocked, showing tap hint');
-        
-        // Show tap hint on iOS
-        if (isIOS) {
-          setShowTapHint(true);
-        }
-        
-        // iOS blocks autoplay - need user interaction
-        const startOnTouch = async () => {
-          try {
-            video.load();
-            await video.play();
-            console.log('✅ Video started after touch');
-            setShowTapHint(false); // Hide hint after video starts
-          } catch (e) {
-            console.error('Play failed:', e);
-          }
-        };
-        
-        // Listen for ANY interaction
-        const events = ['touchstart', 'touchend', 'click', 'scroll'];
-        events.forEach(eventName => {
-          document.addEventListener(eventName, startOnTouch, { once: true, passive: true });
-        });
-      }
+    // Force play immediately and repeatedly
+    const forcePlay = () => {
+      video.play().catch(() => {
+        // Keep trying
+        setTimeout(forcePlay, 100);
+      });
     };
 
-    // Try to start immediately
-    startVideo();
+    // Try multiple times
+    forcePlay();
+    setTimeout(forcePlay, 100);
+    setTimeout(forcePlay, 300);
+    setTimeout(forcePlay, 500);
+    setTimeout(forcePlay, 1000);
+    setTimeout(forcePlay, 2000);
     
-    // Also try after delays
-    setTimeout(startVideo, 500);
-    setTimeout(startVideo, 1500);
+    // On any user interaction, force play
+    const playOnInteraction = () => {
+      video.play();
+      setShowTapHint(false);
+    };
+    
+    document.addEventListener('touchstart', playOnInteraction);
+    document.addEventListener('click', playOnInteraction);
+    document.addEventListener('scroll', playOnInteraction);
+    
+    // Check if playing after 3 seconds
+    setTimeout(() => {
+      if (video.paused) {
+        setShowTapHint(true);
+      }
+    }, 3000);
     
     return () => {
-      if (video) {
-        video.pause();
-        video.currentTime = 0;
-      }
+      document.removeEventListener('touchstart', playOnInteraction);
+      document.removeEventListener('click', playOnInteraction);
+      document.removeEventListener('scroll', playOnInteraction);
     };
   }, []);
 
@@ -170,7 +142,7 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* ================= 2. VIDEO BACKGROUND - iOS Optimized ================= */}
+      {/* ================= 2. VIDEO BACKGROUND - FORCE VISIBLE ================= */}
       <div className="absolute inset-0 z-0 bg-black">
         <video
           ref={videoRef}
@@ -178,24 +150,26 @@ export const HeroSection: React.FC = () => {
           defaultMuted
           loop
           playsInline
+          autoPlay
           webkit-playsinline=""
           x5-playsinline=""
-          x-webkit-airplay="allow"
           preload="auto"
-          className="absolute top-0 left-0 w-full h-full object-cover opacity-90"
+          className="absolute top-0 left-0 w-full h-full object-cover"
           style={{
+            opacity: 1,
             WebkitTransform: 'translateZ(0)',
             transform: 'translateZ(0)',
+            visibility: 'visible',
+            display: 'block',
           }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
         </video>
 
-        {/* Very light gradients - don't hide video */}
-        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/35 via-black/10 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/20 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+        {/* Minimal gradients - just for text readability */}
+        <div className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/15 to-transparent pointer-events-none" />
 
         {/* ================= 3. ANIMATED WATERMARK EMBLEM ================= */}
         <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 pointer-events-none flex items-center justify-center z-10">
