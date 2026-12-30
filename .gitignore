@@ -23,13 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Private/Sensitive Information - Personal Assets
-public/resume.pdf
-public/videos/
-src/assets/*.png
-src/assets/*.jpg
-src/assets/*.jpeg
-
 # Environment variables
 .env
 .env.local
@@ -48,3 +41,7 @@ src/assets/*.jpeg
 *ADDED.md
 !ASSETS_README.md
 !README.md
+
+# Assets are now allowed for deployment
+# Your resume is still private (keep it local only)
+public/resume.pdf
