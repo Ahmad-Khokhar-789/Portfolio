@@ -160,15 +160,14 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* React Bits Stacking Deck */}
-        {/* React Bits Stacking Deck */}
+        {/* React Bits Stacking Deck - Optimized for Mobile */}
 <ScrollStack
-  itemDistance={20}
-  itemScale={0.035}
-  itemStackDistance={28}
-  stackPosition="15%"
-  scaleEndPosition="6%"
-  baseScale={0.88}
+  itemDistance={15}
+  itemScale={0.04}
+  itemStackDistance={24}
+  stackPosition="20%"
+  scaleEndPosition="8%"
+  baseScale={0.90}
   useWindowScroll={true}
 >
           {projects.map((project) => (

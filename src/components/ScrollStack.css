@@ -16,7 +16,7 @@
   width: 100%;
   box-sizing: border-box;
   transform-origin: top center;
-  will-change: transform, filter;
+  will-change: transform;
   backface-visibility: hidden;
   transform-style: preserve-3d;
   -webkit-transform: translateZ(0);
@@ -28,8 +28,20 @@
   /* Smooth rendering */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Prevent subpixel issues */
-  image-rendering: -webkit-optimize-contrast;
+  /* Optimize for mobile */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .scroll-stack-card {
+    will-change: transform;
+  }
+  
+  .scroll-stack-inner {
+    padding-bottom: 40vh;
+  }
 }
 
 .scroll-stack-end {

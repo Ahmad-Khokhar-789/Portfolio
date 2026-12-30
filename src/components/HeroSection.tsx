@@ -52,6 +52,16 @@ export const HeroSection: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
+    // Set playback rate for smoother performance
+    video.playbackRate = 1.0;
+    
+    // Reduce quality on mobile for better performance
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+    
+    if (isMobile) {
+      video.style.filter = 'blur(0.5px)'; // Slight blur masks lower quality on mobile
+    }
+
     // Ensure video plays automatically
     const playVideo = () => {
       if (video.readyState >= 2) {
@@ -69,7 +79,11 @@ export const HeroSection: React.FC = () => {
     }
 
     // Also try after a short delay
-    setTimeout(playVideo, 500);
+    setTimeout(playVideo, 300);
+    
+    return () => {
+      video.pause();
+    };
   }, []);
 
   return (
@@ -98,8 +112,13 @@ export const HeroSection: React.FC = () => {
           playsInline
           webkit-playsinline="true"
           autoPlay
-          preload="auto"
-          className="h-screen w-screen object-cover md:w-auto md:h-screen md:object-contain md:origin-right md:scale-95 lg:scale-[0.98] opacity-90 md:opacity-100"
+          preload="metadata"
+          className="h-screen w-screen object-cover md:w-auto md:h-screen md:object-contain md:origin-right md:scale-95 lg:scale-[0.98] opacity-90 md:opacity-100 will-change-transform"
+          style={{
+            transform: 'translateZ(0)',
+            backfaceVisibility: 'hidden',
+            perspective: '1000px',
+          }}
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
