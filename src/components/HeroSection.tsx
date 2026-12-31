@@ -183,17 +183,34 @@ export const HeroSection: React.FC = () => {
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {/* Line 1: I BUILD */}
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+                <span 
+                  className="block text-white"
+                  style={{
+                    textShadow: '0 0 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7)'
+                  }}
+                >
                   I BUILD
                 </span>
 
                 {/* Line 2: DIGITAL */}
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
+                <span 
+                  className="block"
+                  style={{
+                    color: '#FFD700',
+                    textShadow: '0 0 20px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7), 0 0 60px rgba(255,215,0,0.3)'
+                  }}
+                >
                   DIGITAL
                 </span>
 
                 {/* Line 3: EXPERIENCES */}
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#DFBE8A] via-[#9B7640] to-[#342410] drop-shadow-[0_10px_30px_rgba(155,118,64,0.4)]">
+                <span 
+                  className="block"
+                  style={{
+                    color: '#D4AF37',
+                    textShadow: '0 0 20px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.3)'
+                  }}
+                >
                   EXPERIENCES
                 </span>
               </h1>
@@ -202,20 +219,28 @@ export const HeroSection: React.FC = () => {
             {/* Subtitle Technologies */}
             <motion.div variants={fadeUpVariants} className="mb-4">
               <p
-                className="text-[9px] sm:text-[10px] md:text-xs font-normal tracking-[0.2em] sm:tracking-[0.28em] uppercase text-[#C4B29E] break-words"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                className="text-[9px] sm:text-[10px] md:text-xs font-normal tracking-[0.2em] sm:tracking-[0.28em] uppercase break-words"
+                style={{ 
+                  fontFamily: "'Montserrat', sans-serif",
+                  color: '#E8DFD8',
+                  textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8)'
+                }}
               >
-                FULL STACK DEVELOPER <span className="text-[#8C6D4F] mx-1">•</span> BUSINESS DEVELOPMENT
+                FULL STACK DEVELOPER <span className="mx-1" style={{ color: '#D4AF37' }}>•</span> BUSINESS DEVELOPMENT
                 <br />
-                <span className="text-[#8C6D4F] mx-1">•</span> DATA SCIENCE & AI
+                <span className="mx-1" style={{ color: '#D4AF37' }}>•</span> DATA SCIENCE & AI
               </p>
             </motion.div>
 
             {/* 3-Line Description */}
             <motion.div
               variants={fadeUpVariants}
-              className="text-xs sm:text-sm md:text-[13.5px] font-light text-[#A8988B] leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+              className="text-xs sm:text-sm md:text-[13.5px] font-light leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
+              style={{ 
+                fontFamily: "'Montserrat', sans-serif",
+                color: '#E0D3C5',
+                textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.8)'
+              }}
             >
               <p>
                 I transform ambitious concepts into production-ready solutions.
@@ -270,28 +295,46 @@ export const HeroSection: React.FC = () => {
             className="hidden lg:flex flex-col items-start pointer-events-auto pr-24 xl:pr-36 mr-4 z-20 select-none"
           >
             {/* 1. Quote Mark */}
-            <span className="text-xl text-[#C99E5D] leading-none font-serif mb-2">
+            <span 
+              className="text-xl leading-none font-serif mb-2"
+              style={{
+                color: '#FFD700',
+                textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8)'
+              }}
+            >
               “
             </span>
 
             {/* 2. Compact Two-Line Statement */}
             <div 
-              className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-[#E0D3C5] space-y-1 mb-3"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+              className="text-[9.5px] font-medium tracking-[0.24em] uppercase space-y-1 mb-3"
+              style={{ 
+                fontFamily: "'Montserrat', sans-serif",
+                color: '#FFFFFF',
+                textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8)'
+              }}
             >
               <p>CODE IS MY CRAFT.</p>
               <p>IMPACT IS MY GOAL.</p>
             </div>
 
             {/* 3. Gold Accent Line */}
-            <div className="w-28 h-[1px] bg-gradient-to-r from-[#D4AF37] via-[#E8D7C5]/70 to-transparent shadow-[0_0_8px_rgba(212,175,55,0.4)] mb-2" />
+            <div 
+              className="w-28 h-[1px] mb-2"
+              style={{
+                background: 'linear-gradient(to right, #FFD700, rgba(232,215,197,0.7), transparent)',
+                boxShadow: '0 0 12px rgba(255,215,0,0.5)'
+              }}
+            />
 
             {/* 4. Fine Monoline Calligraphy Signature */}
             <div 
-              className="text-[2.2rem] text-[#D8AB64] font-normal leading-none -ml-0.5"
+              className="text-[2.2rem] font-normal leading-none -ml-0.5"
               style={{ 
                 fontFamily: "'Herr Von Muellerhoff', 'Allura', cursive",
                 letterSpacing: '0.04em',
+                color: '#FFD700',
+                textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8), 0 0 30px rgba(255,215,0,0.3)'
               }}
             >
               Ahmad
