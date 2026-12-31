@@ -38,8 +38,6 @@ const navItems = [
 export const HeroSection: React.FC = () => {
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
-  const [showTapHint, setShowTapHint] = useState(false);
-  const videoRef = React.useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -49,83 +47,8 @@ export const HeroSection: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Force all attributes
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.autoplay = true;
-    video.loop = true;
-    
-    // Set attributes
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.setAttribute('muted', '');
-    video.setAttribute('autoplay', '');
-    
-    // Force play immediately and repeatedly
-    const forcePlay = () => {
-      video.play().catch(() => {
-        // Keep trying
-        setTimeout(forcePlay, 100);
-      });
-    };
-
-    // Try multiple times
-    forcePlay();
-    setTimeout(forcePlay, 100);
-    setTimeout(forcePlay, 300);
-    setTimeout(forcePlay, 500);
-    setTimeout(forcePlay, 1000);
-    setTimeout(forcePlay, 2000);
-    
-    // On any user interaction, force play
-    const playOnInteraction = () => {
-      video.play();
-      setShowTapHint(false);
-    };
-    
-    document.addEventListener('touchstart', playOnInteraction);
-    document.addEventListener('click', playOnInteraction);
-    document.addEventListener('scroll', playOnInteraction);
-    
-    // Check if playing after 3 seconds
-    setTimeout(() => {
-      if (video.paused) {
-        setShowTapHint(true);
-      }
-    }, 3000);
-    
-    return () => {
-      document.removeEventListener('touchstart', playOnInteraction);
-      document.removeEventListener('click', playOnInteraction);
-      document.removeEventListener('scroll', playOnInteraction);
-    };
-  }, []);
-
   return (
     <section className="relative w-screen h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
-      
-      {/* iOS Tap Hint - Only shows if video doesn't autoplay */}
-      {showTapHint && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm pointer-events-none"
-        >
-          <motion.div
-            animate={{ scale: [1, 1.1, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="bg-[#D4AF37]/90 text-black px-8 py-4 rounded-full text-sm font-medium tracking-wider"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
-          >
-            TAP ANYWHERE TO START VIDEO
-          </motion.div>
-        </motion.div>
-      )}
       
       {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
       {cursorPos.x >= 0 && (
@@ -142,29 +65,25 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* ================= 2. VIDEO BACKGROUND - FORCE VISIBLE ================= */}
+      {/* ================= 2. BACKGROUND IMAGES - Desktop & Mobile ================= */}
       <div className="absolute inset-0 z-0 bg-black">
-        <video
-          ref={videoRef}
-          muted
-          defaultMuted
-          loop
-          playsInline
-          autoPlay
-          webkit-playsinline=""
-          x5-playsinline=""
-          preload="auto"
-          className="absolute top-0 left-0 w-full h-full object-cover"
+        {/* Mobile Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
           style={{
-            opacity: 1,
-            WebkitTransform: 'translateZ(0)',
-            transform: 'translateZ(0)',
-            visibility: 'visible',
-            display: 'block',
+            backgroundImage: "url('/images/hero-mobile.jpg')",
+            opacity: 0.9,
           }}
-        >
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
+        />
+        
+        {/* Desktop Background Image */}
+        <div 
+          className="hidden md:block absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/hero-desktop.jpg')",
+            opacity: 0.95,
+          }}
+        />
 
         {/* Minimal gradients - just for text readability */}
         <div className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
