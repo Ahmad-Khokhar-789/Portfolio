@@ -6,7 +6,7 @@ const bentoCategories = [
   {
     title: 'FRONTEND DEVELOPMENT',
     badge: 'CORE PILLAR',
-    items: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Responsive Design'],
     description: 'Building cross-browser compatible, user-friendly web interfaces with modern design principles and pixel-perfect execution.',
     stat: '100% RESPONSIVE',
     colSpan: 'lg:col-span-7',

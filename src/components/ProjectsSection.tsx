@@ -263,7 +263,7 @@ export const ProjectsSection: React.FC = () => {
                     }}
                   >
                     <span>{project.githubUrl === '#' ? 'WORKING ON IT' : 'VIEW ON GITHUB'}</span>
-                    <span className="text-xs">{project.githubUrl === '#' ? '🔒' : '↗'}</span>
+                    <span className="text-xs">{project.githubUrl === '#' ? 'PRIVATE' : '↗'}</span>
                   </a>
                 </div>
               </div>
@@ -381,7 +381,7 @@ export const ProjectsSection: React.FC = () => {
                       }}
                     >
                       <span>{project.githubUrl === '#' ? 'WORKING ON IT' : 'VIEW ON GITHUB'}</span>
-                      <span className="text-xs">{project.githubUrl === '#' ? '🔒' : '↗'}</span>
+                      <span className="text-xs">{project.githubUrl === '#' ? 'PRIVATE' : '↗'}</span>
                     </a>
                   </div>
 
