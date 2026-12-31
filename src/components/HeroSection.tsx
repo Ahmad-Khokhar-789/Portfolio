@@ -174,8 +174,11 @@ export const HeroSection: React.FC = () => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-[37rem] xl:max-w-[40rem] pointer-events-auto z-20"
+            className="w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-[37rem] xl:max-w-[40rem] pointer-events-auto z-20 relative"
           >
+            {/* Dark backdrop for better text readability */}
+            <div className="absolute inset-0 -inset-x-4 -inset-y-4 bg-gradient-to-r from-black/60 via-black/40 to-transparent rounded-lg blur-2xl -z-10" />
+            
             {/* Massive Condensed Headline */}
             <motion.div variants={fadeUpVariants} className="relative mb-3.5 select-none">
               <h1
@@ -183,34 +186,17 @@ export const HeroSection: React.FC = () => {
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {/* Line 1: I BUILD */}
-                <span 
-                  className="block text-white"
-                  style={{
-                    textShadow: '0 0 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7)'
-                  }}
-                >
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
                   I BUILD
                 </span>
 
                 {/* Line 2: DIGITAL */}
-                <span 
-                  className="block"
-                  style={{
-                    color: '#FFD700',
-                    textShadow: '0 0 20px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7), 0 0 60px rgba(255,215,0,0.3)'
-                  }}
-                >
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
                   DIGITAL
                 </span>
 
                 {/* Line 3: EXPERIENCES */}
-                <span 
-                  className="block"
-                  style={{
-                    color: '#D4AF37',
-                    textShadow: '0 0 20px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.3)'
-                  }}
-                >
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#DFBE8A] via-[#9B7640] to-[#342410] drop-shadow-[0_10px_30px_rgba(155,118,64,0.4)]">
                   EXPERIENCES
                 </span>
               </h1>
@@ -219,27 +205,27 @@ export const HeroSection: React.FC = () => {
             {/* Subtitle Technologies */}
             <motion.div variants={fadeUpVariants} className="mb-4">
               <p
-                className="text-[9px] sm:text-[10px] md:text-xs font-normal tracking-[0.2em] sm:tracking-[0.28em] uppercase break-words"
+                className="text-[9px] sm:text-[10px] md:text-xs font-semibold tracking-[0.2em] sm:tracking-[0.28em] uppercase break-words"
                 style={{ 
                   fontFamily: "'Montserrat', sans-serif",
-                  color: '#E8DFD8',
-                  textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8)'
+                  color: '#FFFFFF',
+                  textShadow: '0 0 15px rgba(0,0,0,1), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.95), 0 6px 12px rgba(0,0,0,0.9)'
                 }}
               >
-                FULL STACK DEVELOPER <span className="mx-1" style={{ color: '#D4AF37' }}>•</span> BUSINESS DEVELOPMENT
+                FULL STACK DEVELOPER <span className="mx-1" style={{ color: '#FFD700' }}>•</span> BUSINESS DEVELOPMENT
                 <br />
-                <span className="mx-1" style={{ color: '#D4AF37' }}>•</span> DATA SCIENCE & AI
+                <span className="mx-1" style={{ color: '#FFD700' }}>•</span> DATA SCIENCE & AI
               </p>
             </motion.div>
 
             {/* 3-Line Description */}
             <motion.div
               variants={fadeUpVariants}
-              className="text-xs sm:text-sm md:text-[13.5px] font-light leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
+              className="text-xs sm:text-sm md:text-[13.5px] font-normal leading-[1.8] tracking-wide max-w-lg mb-6 space-y-1"
               style={{ 
                 fontFamily: "'Montserrat', sans-serif",
-                color: '#E0D3C5',
-                textShadow: '0 2px 8px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.8)'
+                color: '#FFFFFF',
+                textShadow: '0 0 15px rgba(0,0,0,1), 0 2px 4px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.95), 0 6px 12px rgba(0,0,0,0.9)'
               }}
             >
               <p>
