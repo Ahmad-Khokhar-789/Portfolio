@@ -241,7 +241,7 @@ export const ContactSection: React.FC = () => {
                   className={`w-full py-3.5 border border-[#8C6D4F]/50 bg-[#14100D] hover:border-[#D4AF37] hover:bg-[#1A1510] text-[#E8DFD8] hover:text-[#F7E7C4] text-xs font-medium tracking-[0.25em] uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] ${sending ? 'opacity-50 cursor-not-allowed' : ''}`}
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
-                  {sending ? 'SENDING...' : 'SEND MESSAGE ↗'}
+                  {sending ? 'SENDING...' : 'SEND MESSAGE →'}
                 </button>
 
               </form>

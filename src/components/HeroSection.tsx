@@ -161,7 +161,7 @@ export const HeroSection: React.FC = () => {
           >
             <span>LET&apos;S TALK</span>
             <span className="transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-xs">
-              ↗
+              →
             </span>
           </a>
         </header>
@@ -252,7 +252,7 @@ export const HeroSection: React.FC = () => {
                 <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#E8D7C5]/40 to-transparent pointer-events-none" />
                 <span>EXPLORE MY WORK</span>
                 <span className="transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-xs">
-                  ↗
+                  →
                 </span>
               </motion.a>
 
