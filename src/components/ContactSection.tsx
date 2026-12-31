@@ -256,7 +256,7 @@ export const ContactSection: React.FC = () => {
             PORTFOLIO // AHMAD RAZA QADRI
           </span>
           <span className="text-[10px] font-mono text-[#8C6D4F]">
-            © {new Date().getFullYear()} • ENGINEERED WITH PRECISION
+            © 2027 • ENGINEERED WITH PRECISION
           </span>
         </div>
 
